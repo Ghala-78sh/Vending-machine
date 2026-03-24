@@ -1,117 +1,233 @@
-/*
-Juri Al-Otaibi
-Rana Al-Humaidi
-Abrar Al-Abdali Al-Maliki
-Ghala Al-Shaibani
-Rawan Mubarak Al-Abdali
-Haneen mosleh Al-otiby
-*/
+
+//  GHALA ABDULLAH ALSHAIBANI 44456158  
+
 #include <iostream>
 using namespace std;
 
-// Constants
-const int NUM_OF_DRINKS = 50;
-const int LATTE_PRICE = 5;
-const int CAPPUCCINO_PRICE = 5;
-const int BLACK_COFFEE_PRICE = 2;
-const int HOT_CHOCOLATE_PRICE = 3;
-const int ADMIN_PASSWORD = 1234;
+int const ADMIN_PASSWORD= 1234;
+int const LATTE_PRICE=5;
+int const CAPPUCCINO_PRICE=5;
+int const BLACK_COFFE_PRICE=2;
+int const HOT_CHOCOLATE_PRICE=3;
+int const NUM_OF_DRINKS=50;
 
-// Arrays
-int drinkCount[4] = {NUM_OF_DRINKS, NUM_OF_DRINKS, NUM_OF_DRINKS, NUM_OF_DRINKS};
-int drinkSales[4] = {0, 0, 0, 0};
-int drinkPrice[4] = {LATTE_PRICE, CAPPUCCINO_PRICE, BLACK_COFFEE_PRICE, HOT_CHOCOLATE_PRICE};
-int cashRegister = 0;
-// Function to print the report
-void printReport() {
-    cout << "---------------------------------------- Vending Machine Report -------------------------------" << endl;
-    cout << "The number of Latte sold is: " << NUM_OF_DRINKS - drinkCount[0] << ". for a total of: "<< (NUM_OF_DRINKS - drinkCount[0]) * LATTE_PRICE << endl;
-    cout << "The number of Cappuccino sold is: " << NUM_OF_DRINKS - drinkCount[1] << ". for a total of: " << (NUM_OF_DRINKS - drinkCount[1]) * CAPPUCCINO_PRICE << endl;
-    cout << "The number of Black Coffee sold is: " << NUM_OF_DRINKS - drinkCount[2] << ". for a total of: " << (NUM_OF_DRINKS - drinkCount[2]) * BLACK_COFFEE_PRICE << endl;
-    cout << "The number of Hot Chocolate sold is: " << NUM_OF_DRINKS - drinkCount[3] << ". for a total of: " << (NUM_OF_DRINKS - drinkCount[3]) * HOT_CHOCOLATE_PRICE << endl;
-    cout << "Customer Cash balance: " << cashRegister - (drinkSales[0] + drinkSales[1] + drinkSales[2] + drinkSales[3]) <<" Riyals." << endl;
-    cout << "The amount of today's sales is: " << drinkSales[0] + drinkSales[1] + drinkSales[2] + drinkSales[3]  << " Riyals." << endl;
-    cout << "---------------------------------------- End of Report ----------------------------------------" << endl;
-}
 
-int main() {
-    int selection;
-    int payment = 0;
-    int password;
-    bool shutdown = false;
-    bool insufficient;
-    int extraPayment;
 
-    do {
-        cout << "Please select your order:" << endl;
-        cout << "For Latte press 1" << endl;
-        cout << "For Cappuccino press 2" << endl;
-        cout << "For Black Coffee press 3" << endl;
-        cout << "For Hot Chocolate press 4" << endl;
-        cout << "To exit and get your change press 5" << endl;
-		cout << "For Admins: To print a report press 6" << endl;
-        cout << "For Admins: To shutdown the vending machine press 0" << endl;
-
-        cin >> selection;
-
-        switch (selection) {
-            case 1:
-            case 2:
-            case 3:
-            case 4:
-                if (drinkCount[selection - 1] > 0) {
-                    cout << "Please insert " << drinkPrice[selection - 1] <<" Riyals" << endl;
-                    cin >> payment;
-
-                    if (payment < drinkPrice[selection - 1]) {
-                        cout << "Please insert "<<drinkPrice[selection - 1]-payment <<" Riyals"<<endl;
-                        cin >> extraPayment;
-                        payment += extraPayment;
-                    }
-
-                    if (payment >= drinkPrice[selection - 1]) {
-                        cashRegister += drinkPrice[selection - 1];
-                        drinkCount[selection - 1]--;
-                        drinkSales[selection - 1] += drinkPrice[selection - 1];
-                        cout << "Please take your drink. Thank you!"<<endl;
-                        cout << "The cash balance: " << (payment - drinkPrice[selection - 1]) <<" Riyals"<< endl;
-                    }
-                } else {
-                    cout << "This drink is sold out!" << endl;
-                }
-                break;
-	        case 5:
-	        		cout <<"Thanks for your purchase with us."<<endl;
-	                cout << "Please take your change of " << cashRegister << " Riyals." << endl;
-	        		break;
-			case 6:
-	            cout << "Enter Admin's' Password: ";
-	            cin >> password;
-	            if (password == ADMIN_PASSWORD) {
-	                printReport();
-	            } else {
-	                cout << "Incorrect password. Access denied." << endl;
-	            }
-	            break;
-			case 0:
-				cout << "Enter Admin's' Password: ";
-	            cin >> password;
-	            if (password == ADMIN_PASSWORD) {
-	                printReport();
-	            } else {
-	                cout << "Incorrect password. Access denied." << endl;
-	            }
-	            cout<<"VENDING MACHINE IS SHUTTING DOWN.........."<<endl;
-	            shutdown = true;
-	            break;
-	            break;
+int main ()
+{
 	
-	            default:
-	                cout << "Invalid choice. Please enter a valid option." << endl;
-	        }
 	
-	    } while (!shutdown);
-
-    return 0;
+	int drinkCount[4]={NUM_OF_DRINKS,NUM_OF_DRINKS, NUM_OF_DRINKS,NUM_OF_DRINKS };
+	int drinkSales[4]={0,0,0,0};
+	int drinkPrice[4]={LATTE_PRICE, CAPPUCCINO_PRICE, BLACK_COFFE_PRICE, HOT_CHOCOLATE_PRICE};
+	string drinkName[4]={"Latte", "Cappucccino", "Black Coffee", "Hot Chocolate"};
+	
+	
+	int cashRegister= 0;
+	char selection;
+	int password;
+	bool shutdown = false;
+	int extrapayment= 0;
+	int payment = 0;
+	int cashbalance= 0;
+	
+	
+	do
+	{	
+		cout << "Please select your drink: "<<endl;
+		cout << "For Latte press 1" <<endl;
+		cout << "For Cappuccino press 2" <<endl;
+		cout << "For Black Coffee press 3" <<endl;
+		cout << "For Hot Chocolate press 4" <<endl;
+		cout << "To exit and get your change press 5" <<endl;
+		cout << "For Admin: To print a report press 6" <<endl; 
+		cout << "For Admin: To shutdown the vending machine press 0" <<endl;
+		cout <<"----------------------------------------------------------"<<endl;
+		cout <<endl;
+		
+		cin >> selection;
+		
+		switch (selection)
+		{
+			case '1':
+				
+			if (drinkCount[0] > 0)
+				{
+				  drinkCount[0]= drinkCount[0]- 1;
+				  drinkSales[0]= drinkSales[0] + 1;
+				  cashRegister = cashRegister + drinkPrice[0] ; 
+		  
+				  cout <<"Please insert " << drinkPrice[0] - extrapayment << " Riyals" <<endl;
+				cin >> payment;
+				
+				
+				cashbalance = drinkPrice[0] - payment - extrapayment;
+	            
+	            while(cashbalance > 0)
+	            {
+	             	cout <<"Please insert " << cashbalance <<" Riyals" <<endl;
+	             	cin >> payment;
+	             	cashbalance -= payment;
+				}
+				
+				extrapayment =cashbalance * -1;
+				cashbalance *= -1;
+				
+				cout << "Please take your drink. Thank you!" <<endl;
+				cout << "The cashbalance: " << cashbalance <<" Riyals." <<endl;
+			   }
+			    else
+			    cout << "Sorry the drink is sold out!" <<endl;
+				    
+			break;
+			
+			case '2':
+				
+			if (drinkCount[1] > 0)
+				{
+				  drinkCount[1]= drinkCount[1]- 1;
+				   drinkSales[1]=drinkSales[1] +1;
+				   cashRegister += drinkPrice[1] ;
+				  
+				  
+				  cout <<"Please insert " << drinkPrice[1] << " Riyals" <<endl;
+				cin >> payment;
+				
+				cashbalance = drinkPrice[1] - payment - extrapayment;
+	            
+	            while(cashbalance > 0)
+	            {
+	             	cout <<"Please insert " << cashbalance <<" Riyals" <<endl;
+	             	cin >> payment;
+	             	cashbalance -= payment;
+				}
+				
+				extrapayment =cashbalance * -1;
+				cashbalance *= -1;
+				
+				cout << "Please take your drink. Thank you!" <<endl;
+				cout << "The cashbalance: " << cashbalance <<" Riyals." <<endl;
+			   }
+			    else
+			    cout << "Sorry the drink is sold out!" <<endl;
+         	break;
+				
+			case '3':
+				
+			if (drinkCount[2] > 0)
+				{
+				  drinkCount[2]= drinkCount[2]- 1;
+				  drinkSales[2]=drinkSales[2] +1;
+				  cashRegister += drinkPrice[2];
+				  
+				   
+				  cout <<"Please insert " << drinkPrice[2] << " Riyals" <<endl;
+				cin >> payment;
+				
+				cashbalance = drinkPrice[2] - payment - extrapayment;
+	            
+	            while(cashbalance > 0)
+	            {
+	             	cout <<"Please insert " << cashbalance <<" Riyals" <<endl;
+	             	cin >> payment;
+	             	cashbalance -= payment;
+				}
+				
+				extrapayment =cashbalance * -1;
+				cashbalance *= -1;
+				
+				cout << "Please take your drink. Thank you!" <<endl;
+				cout << "The cashbalance: " << cashbalance <<" Riyals." <<endl;
+			   }
+			else
+			    cout << "Sorry the drink is sold out!" <<endl;
+			break;
+			
+			case '4':
+			if (drinkCount[1] > 0)
+				{
+				  drinkCount[3]= drinkCount[3]- 1;
+				  drinkSales[3]=drinkSales[3] +1;
+				  cashRegister += drinkPrice[3];
+				  
+				  
+				  cout <<"Please insert " << drinkPrice[3] << " Riyals" <<endl;
+				  cin >> payment;
+				
+				cashbalance = drinkPrice[3] - payment - extrapayment;
+	            
+	            while(cashbalance > 0)
+	            {
+	             	cout <<"Please insert " << cashbalance <<" Riyals" <<endl;
+	             	cin >> payment;
+	             	cashbalance = cashbalance - payment;
+				}
+				
+				extrapayment =cashbalance * -1;
+				cashbalance *= -1;
+				
+				cout << "Please take your drink. Thank you!" <<endl;
+				cout << "The cashbalance: " << cashbalance <<" Riyals." <<endl;
+			   }
+			else
+			    cout << "Sorry the drink is sold out!" <<endl;
+			break;
+			
+			case '5':
+			    if(extrapayment > 0) 	
+			{
+				cout <<"Thanks for your purchase with us." <<endl;
+				cout <<"Please take your change of " << extrapayment <<" Riyals." <<endl;
+				extrapayment = extrapayment * 0;
+			}
+			  else
+			{
+			    cout <<"Thanks for your purchase with us." <<endl;
+		    }
+		        
+		        
+			break;
+			
+			case '6':
+			cout << "Enter Admin is Password:";
+	        cin >> password;
+                if (password == ADMIN_PASSWORD){
+				  cout <<"--------------------------------------------Vending Machine Report---------------------------------------------------"<<endl;
+			          for(int i=0; i < 4; i++)	
+					cout <<"The number of " << drinkName[i] <<" sold is: "<< drinkSales[i] <<" for a total of " << drinkSales[i] * drinkPrice[i] <<endl;  
+			        cout <<"Custmore cash balance: " << extrapayment <<" Riyals." <<endl;
+				    cout <<"The amount of today is sales is: " << cashRegister << " Riyals"<<endl;
+			      cout <<"--------------------------------------------------End of Report--------------------------------------------------------"<<endl;	
+			}
+				    else
+				       cout <<"incorrect password."<<endl;
+				
+			break;
+			
+			case '0':
+			    cout << "Enter Admin is Password:";
+	            cin >> password;
+                  	if (password == ADMIN_PASSWORD){
+					   cout <<"--------------------------------------------Vending Machine Report---------------------------------------------------"<<endl;
+			          for(int i=0; i < 4; i++)	
+					cout <<"The number of " << drinkName[i] <<" sold is: "<< drinkSales[i] <<" for a total of " << drinkSales[i] * drinkPrice[i] <<endl;  
+			        cout <<"Custmore cash balance: " << extrapayment <<" Riyals." <<endl;
+				    cout <<"The amount of today is sales is: " << cashRegister <<endl;
+			           cout <<"--------------------------------------------------End of Report--------------------------------------------------------"<<endl;
+	                   cout << "VENDING MACHINE IS SHUTTING DOWN.......";
+	                   
+					   shutdown= true;
+				}
+	                else 
+	                   cout <<"incorrect Password"<<endl;	
+			break;
+				
+			default:
+			    cout <<"Invalid chioce" <<endl;	
+		}
+    }
+       while (!shutdown);
+	   		
+	       	
+	return 0;
 }
-
